@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Días para comer PIB</title>
+  <style>
+    body {
+      background-color: #fefae0;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 800px;
+      height: 400px;
+      background-color: #ffffff;
+      border: 3px solid #c9a227;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .pib-left, .pib-right {
+      position: absolute;
+      top: 50%;
+      width: 140px;
+      height: 140px;
+      transform: translateY(-50%);
+    }
+
+    .pib-left { left: 20px; }
+    .pib-right { right: 20px; }
+
+    .center-content {
+      text-align: center;
+      flex: 1;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: #784212;
+    }
+
+    .countdown {
+      font-size: 38px;
+      color: #476930;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- SVG con dos pibes integrados -->
+    <svg class="pib-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Hojas -->
+      <ellipse cx="100" cy="120" rx="85" ry="50" fill="#3f6b2b" />
+      <ellipse cx="100" cy="110" rx="75" ry="45" fill="#4f7c36" />
+      <!-- Pib base -->
+      <ellipse cx="100" cy="100" rx="70" ry="45" fill="#d38b40" stroke="#7a3f1e" stroke-width="4"/>
+      <ellipse cx="100" cy="95" rx="65" ry="40" fill="#e6a24d" stroke="#a35624" stroke-width="3"/>
+      <!-- Cruz -->
+      <line x1="70" y1="95" x2="130" y2="95" stroke="#7a3f1e" stroke-width="5" />
+      <line x1="100" y1="75" x2="100" y2="115" stroke="#7a3f1e" stroke-width="5" />
+    </svg>
+
+    <div class="center-content">
+      <div class="title">DÍAS PARA COMER PIB</div>
+      <div id="countdown" class="countdown"></div>
+    </div>
+
+    <svg class="pib-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Hojas -->
+      <ellipse cx="100" cy="120" rx="85" ry="50" fill="#3f6b2b" />
+      <ellipse cx="100" cy="110" rx="75" ry="45" fill="#4f7c36" />
+      <!-- Pib base -->
+      <ellipse cx="100" cy="100" rx="70" ry="45" fill="#d38b40" stroke="#7a3f1e" stroke-width="4"/>
+      <ellipse cx="100" cy="95" rx="65" ry="40" fill="#e6a24d" stroke="#a35624" stroke-width="3"/>
+      <!-- Cruz -->
+      <line x1="70" y1="95" x2="130" y2="95" stroke="#7a3f1e" stroke-width="5" />
+      <line x1="100" y1="75" x2="100" y2="115" stroke="#7a3f1e" stroke-width="5" />
+    </svg>
+  </div>
+
+  <script>
+    function getNextPibDate() {
+      const now = new Date();
+      let pibDate = new Date(now.getFullYear(), 10, 1); // 1 de noviembre
+      if (now >= pibDate) {
+        pibDate = new Date(now.getFullYear() + 1, 10, 1);
+      }
+      return pibDate;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const pibDate = getNextPibDate();
+      const diff = pibDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").textContent = "¡YA ES HORA DE COMER PIB!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").textContent =
+        `${days} días, ${hours} h, ${minutes} m, ${seconds} s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
